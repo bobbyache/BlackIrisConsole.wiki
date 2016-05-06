@@ -28,25 +28,4 @@ Black Iris is currently under initial development. The utility does not have any
 		public string SourceFile { get; set; }
 	}
 
-	// if the command line parameters look something like this:
-	string[] args = new string[] { "gen", "-blu", "blueprint.blu", "-src", "data.dat" };
-
-	// create a library of supported contracts (verb/operations)
-	SupportedContracts contracts = new SupportedContracts();
-	contracts.Add(typeof(NxtGen_Generate));
-
-	// get the contract by looking at the operation/verb handed down via the args[]
-	Type contractType = null;
-	contracts.GetContract(args, out contractType);
-	
-	// build the contract's values
-	if (contractType == typeof())
-	{
-		ContractAgent<NxtGen_Generate> agent = new ContractAgent<NxtGen_Generate>();
-		NxtGen_Generate contract = agent.Deserialize(args);
-		
-		// contract's properties are now populated, ready to be handed to the application
-		NxtGenerator generator = new NxtGenerator();
-		generator.Generate(contract.SourceFile, contract.BlueprintFile, contract.SaveToFile);
-	}
 
