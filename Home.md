@@ -12,7 +12,8 @@ There could be other utilities out there that do the same thing, or perhaps I've
 ### Status
 Black Iris is currently under initial development. The utility does not have any version tags as of yet since it is not currently functional or deploy-able. Check back for updates regarding functional status in the near future.
 
-``	// Create a Command-line contract with an operation verb
+``	
+// Create a Command-line contract with an operation verb
     [CommandlineContract("gen,generate")]
     public class NxtGen_Generate
     {
