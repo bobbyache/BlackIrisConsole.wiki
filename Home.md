@@ -12,39 +12,4 @@ There could be other utilities out there that do the same thing, or perhaps I've
 ### Status
 Black Iris is currently under initial development. The utility does not have any version tags as of yet since it is not currently functional or deploy-able. Check back for updates regarding functional status in the near future.
 
-
-`	// Create a Command-line contract with an operation verb`
-    `[CommandlineContract("gen,generate")]`
-    `public class NxtGen_Generate`
-    `{`
-        `[FlagSwitch("-s")]`
-        `public bool SaveToFile { get; set; }`
-
-        `[KeyValueSwitch("-blu", ExpectedType = typeof(string))]`
-        `public string BlueprintFile { get; set; }`
-
-        `[KeyValueSwitch("-src", ExpectedType = typeof(string))]`
-        `public string SourceFile { get; set; }`
-    `}`
-
-	`// if the command line parameters look something like this:`
-	`string[] args = new string[] { "gen", "-blu", "blueprint.blu", "-src", "data.dat" };`
-
-	`// create a library of supported contracts (verb/operations)`
-	`SupportedContracts contracts = new SupportedContracts();`
-	`contracts.Add(typeof(NxtGen_Generate));`
-
-	`// get the contract by looking at the operation/verb handed down via the args[]`
-	`Type contractType = null;`
-	`contracts.GetContract(args, out contractType);`
-	
-	`// build the contract's values`
-	`if (contractType == typeof())`
-	`{`
-		`ContractAgent<NxtGen_Generate> agent = new ContractAgent<NxtGen_Generate>();`
-		`NxtGen_Generate contract = agent.Deserialize(args);`
-		
-		`// contract's properties are now populated, ready to be handed to the application`
-		`NxtGenerator generator = new NxtGenerator();`
-		`generator.Generate(contract.SourceFile, contract.BlueprintFile, contract.SaveToFile);`
-	`}`
+`public bool SaveToFile { get; set; }`
