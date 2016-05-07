@@ -1,8 +1,5 @@
 # Attempt to use reflection and the Expando object
 
-
-Link to this page: [Page 1](https://github.com/bobbyache/hello-world/wiki/Page-1)
-
 This is your TestExpando class that you were looking at in order to dynamically create object properties.
 
 	public class TestExpando
