@@ -30,6 +30,7 @@ Lets assume we have a command-line utility that needs to respond to commands lik
 	gen.exe gen /blu"C:\blueprints\blueprint.blu" /src"C:\blueprints\data.dat"  -i -s
 
 So to create the contract:
+
 	// Create a Command-line contract with an operation verb
 	[CommandlineContract("gen,generate")]
 	public class NxtGen_Generate
