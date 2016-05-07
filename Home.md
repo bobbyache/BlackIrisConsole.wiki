@@ -14,6 +14,17 @@ Black Iris is currently under initial development. The utility does not have any
 
 ### Basic Idea
 
+Lets assume we have a command-line utility that needs to respond to commands like this:
+
+			gen.exe gen -blu blueprint.blu -src data.dat  -i -s
+			gen.exe gen -blu "C:\blueprints\blueprint.blu" -src "C:\blueprints\data.dat" -i -s
+			gen.exe gen -blu"C:\blueprints\blueprint.blu" -src"C:\blueprints\data.dat"  -i -s
+
+			gen.exe gen /blu blueprint.blu /src data.dat  -i -s
+			gen.exe gen /blu "C:\blueprints\blueprint.blu" /src "C:\blueprints\data.dat" -i -s
+			gen.exe gen /blu"C:\blueprints\blueprint.blu" /src"C:\blueprints\data.dat"  -i -s
+
+So to create the contract:
 	// Create a Command-line contract with an operation verb
 	[CommandlineContract("gen,generate")]
 	public class NxtGen_Generate
