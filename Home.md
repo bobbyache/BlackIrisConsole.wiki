@@ -32,10 +32,9 @@ Lets assume we have a command-line utility that needs to respond to commands lik
 The hypothetical **gen.exe** application (above) has a number of operations, and one of them is **gen**. To generate, the command requires a number of parameters that are defined as either flag switches (boolean) or parameter switches (key/value).
 
 So create a command-line contract for each operation that the application wants to make available to the command-line console.
-
-	// Create a Command-line contract with an operation verb
+	
 	[CommandlineContract("gen,generate")]
-	public class NxtGen_Generate
+	public class GenExe_Generate
 	{
 		[FlagSwitch("-s")]
 		public bool SaveToFile { get; set; }
@@ -46,25 +45,20 @@ So create a command-line contract for each operation that the application wants 
 		[KeyValueSwitch("-src", ExpectedType = typeof(string))]
 		public string SourceFile { get; set; }
 	}
-
-
+	
 A command-line contract exists for a particular operation verb. So now Black Iris can process the instruction.
 
-	// create a library of supported contracts (verb/operations)
 	SupportedContracts contracts = new SupportedContracts();
-	contracts.Add(typeof(NxtGen_Generate));
-
-	// get the contract by looking at the operation/verb handed down via the args[]
+	contracts.Add(typeof(GenExe_Generate));
 	Type contractType = null;
 	contracts.GetContract(args, out contractType);
-	
-	// build the contract's values
-	if (contractType == typeof())
+
+	if (contractType == typeof(GenExe_Generate))
 	{
-		ContractAgent<NxtGen_Generate> agent = new ContractAgent<NxtGen_Generate>();
-		NxtGen_Generate contract = agent.Deserialize(args);
-		
-		// contract's properties are now populated, ready to be handed to the application
+		ContractAgent<GenExe_Generate> agent = new ContractAgent<GenExe_Generate>();
+		GenExe_Generate contract = agent.Deserialize(args);
+
 		NxtGenerator generator = new NxtGenerator();
 		generator.Generate(contract.SourceFile, contract.BlueprintFile, contract.SaveToFile);
 	}
+	
