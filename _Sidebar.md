@@ -1,0 +1,1 @@
+* [Development Notes](https://github.com/bobbyache/BlackIrisConsole/wiki/Development-Notes)
