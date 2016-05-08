@@ -2,7 +2,7 @@
 ## Introduction
 
 ### Status
-**Black Iris is currently under initial development.** The utility does not have any version tags as of yet since it is not currently functional or deploy-able. Check back for updates regarding functional status in the near future.
+**Black Iris is in the initial development stage.** The utility does not have any version tags since it is not currently functional or deploy-able. Check back for updates regarding functional status in the near future.
 
 ***
 
@@ -13,7 +13,7 @@ Black Iris is being developed to simplify the creation of console applications. 
 Developed in C# and targets the Windows operating system.
 
 ### Objective(s)
-There could be other utilities out there that do the same thing, or perhaps I've missed a trick. In any event, the project serves as an exploratory path for me with regards to attribute, reflection, and generics -based programming.
+There could be other utilities out there that do the same thing. In any event, the project currently serves as an exploratory path to attribute, reflection, and generics -based programming.
 
 ***
 
