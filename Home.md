@@ -29,7 +29,7 @@ Lets assume we have a command-line utility that needs to respond to commands lik
 	gen.exe gen /blu "C:\blueprints\blueprint.blu" /src "C:\blueprints\data.dat" -i -s
 	gen.exe gen /blu"C:\blueprints\blueprint.blu" /src"C:\blueprints\data.dat"  -i -s
 
-The hypothetical **gen.exe** application (above) has a number of operations, and one of them is **gen**. To generate, the command requires a number of parameters that are defined as either flag switches (boolean) or parameter switches (key/value).
+The hypothetical **gen.exe** application (above) has a number of operations (or verbs), one of these operations is **gen**. To generate, the operation requires a number of parameters that are defined as either flag switches (boolean) or parameter switches (key/value).
 
 So create a command-line contract for each operation that the application wants to make available to the command-line console.
 	
@@ -46,7 +46,7 @@ So create a command-line contract for each operation that the application wants 
 		public string SourceFile { get; set; }
 	}
 	
-A command-line contract exists for a particular operation verb. So now Black Iris can process the instruction.
+A command-line contract exists for a particular operation (verb). So now Black Iris can process the instruction.
 
 	SupportedContracts contracts = new SupportedContracts();
 	contracts.Add(typeof(GenExe_Generate));
