@@ -24,6 +24,14 @@ So in the case above, you've defined your contract class as such:
 * Key/Value Pattern: squashed - your key/value switch will look something like /dbAdventureWorks as opposed to /db AdventureWorks.
 * SwitchPrefix: All switches will start with "/" as opposed to, lets say "-".
 
+So your command-line might look like this. The gen verb matches the operation you would like to execute and the command contract that will be associated with the command.
+		
+		gen /dbAdventureWorks
+		
+If your key/value pattern had been Default and your swithc prefix has been "_", then your command-line would have to be something like this:
+		
+		gen -db AdventureWorks
+		
 ## CommandlineContractResolver
 
 ## CommandlineContractAgent
