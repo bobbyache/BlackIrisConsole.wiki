@@ -47,6 +47,24 @@ The contract resolver can be used to assign more than one contract for Black Iri
 
 				Type contractType = contractResolver.GetContract(args);
 
+				// ... now that we have the contract type, we can begin to use it.
+
+				Console.Read();
+			}
+		}
+
+## CommandlineContractAgent
+
+
+		class Program
+		{
+			static void Main(string[] args)
+			{
+				ContractResolver contractResolver = new ContractResolver();
+				contractResolver.Add(typeof(App_Generate));
+
+				Type contractType = contractResolver.GetContract(args);
+
 				if (contractType == typeof(App_Generate))
 				{
 					ContractAgent<App_Generate> contractAgent = new ContractAgent<App_Generate>();
@@ -60,6 +78,14 @@ The contract resolver can be used to assign more than one contract for Black Iri
 		}
 		
 
-## CommandlineContractAgent
-
 ## Supported contract data types
+
+Black Iris currently supports the following data types for Key/value switches
+
+* System.String
+* System.Int32
+* System.DateTime
+* System.Char
+* System.Double
+
+Note: Although Black Iris does not constrain the supported types to be declared as nullable properties in the contract class definition, it is advised that you should declare these properties as nullable. Properties that are not found in the args array will then be filled with nulls, allowing you to easily see what properties have been set and what properties have not been set.
