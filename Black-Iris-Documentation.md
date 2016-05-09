@@ -1,5 +1,7 @@
 # Black Iris Documentation
 
+Black Iris works like this: you specify a contract (what information you wish to collect from the command-line args and what the format is that you expect it to present this information to your console program), and then you deserialize the "args" sent to you using this information.
+
 ## CommandlineContractAttribute
 
 In order to trap switches from the command line args, Black Iris requires a contract object. These objects are recognized by Black Iris once you've decorated your contract class with the CommandlineContract attribute. The attribute has three parameters:
@@ -33,6 +35,30 @@ If your key/value pattern had been Default and your swithc prefix has been "_", 
 		gen -db AdventureWorks
 		
 ## CommandlineContractResolver
+
+The contract resolver can be used to assign more than one contract for Black Iris to process. You might have more than one command which needs to be processed.
+
+		class Program
+		{
+			static void Main(string[] args)
+			{
+				ContractResolver contractResolver = new ContractResolver();
+				contractResolver.Add(typeof(App_Generate));
+
+				Type contractType = contractResolver.GetContract(args);
+
+				if (contractType == typeof(App_Generate))
+				{
+					ContractAgent<App_Generate> contractAgent = new ContractAgent<App_Generate>();
+					App_Generate contract = contractAgent.Deserialize(args);
+
+					// rest of the processing goes here ...
+				}
+
+				Console.Read();
+			}
+		}
+		
 
 ## CommandlineContractAgent
 
