@@ -4,6 +4,8 @@
 ### Status
 **Black Iris is in the initial development stage.** The utility does not have any version tags since it is not currently functional or deploy-able. Check back for updates regarding functional status in the near future.
 
+To view current documentation, browse to the [https://github.com/bobbyache/BlackIrisConsole/wiki/Black-Iris-Documentation](documentation).
+
 ***
 
 ### Vision
